@@ -1,0 +1,49 @@
+# MaskBridge masking rules
+#
+# Keep rules simple and explainable. High-confidence items are force-masked.
+# Candidate nouns are only shown in red and must be confirmed by a human.
+honorifics:
+  - 様
+  - さま
+  - さん
+  - 氏
+  - 先生
+  - 殿
+  - 君
+  - くん
+  - ちゃん
+  - 様方
+  - さん方
+
+block_llm_when_red_candidates_exist: true
+
+# Force-mask high-confidence information.
+auto_replace_regex_entities: true
+auto_replace_address_entities: true
+auto_replace_honorific_persons: true
+
+# Optional dictionary force masking is disabled by default.
+# Use this only for narrow, site-specific deployments.
+auto_replace_dictionary_entities: false
+
+candidate_min_length: 2
+candidate_max_length: 40
+
+# Address masking behavior.
+address:
+  max_tail_chars: 50
+  digit_scan_chars: 50
+
+# Numeric / spoken identifier masking behavior.
+identifier:
+  min_digits: 3
+  min_alpha_run: 3
+  spoken_number_min_tokens: 3
+
+# ラベルなし単独行の氏名候補設定。
+# 例: プロフィール先頭の「高橋雄二」だけの行を赤候補にします。
+standalone_name_candidate:
+  enabled: true
+  min_chars: 2
+  max_chars: 8
+  kanji_only: true

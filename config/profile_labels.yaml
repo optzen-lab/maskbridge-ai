@@ -1,0 +1,511 @@
+# ラベル＋値検出設定
+#
+# 報告書・プロフィール・聞き取りメモでよく使われる「ラベル 値」形式を検出します。
+# ラベル部分は残し、値部分のみを強制マスクします。
+# 区切りは「:」「：」「半角スペース」「全角スペース」「タブ」に対応します。
+#
+# mask_type:
+#   NAME  : 氏名・人物名として MASK_NAME_xxxx に変換
+#   PLACE : 住所・所在地・出身地として MASK_PLACE_xxxx に変換
+#   IDENT : 番号・日付・連絡先などとして MASK_IDENT_xxxx に変換
+#   OTHER : 勤務先・学校・家族構成・健康情報などとして MASK_OTHER_xxxx に変換
+#
+# value_mode:
+#   full_value : ラベル右側の値を改行まで丸ごとマスク
+#
+# skip_relation_only:
+#   true の場合、「父、母、長男」など関係語だけの値はマスクしません。
+labels:
+  # 個人識別系
+  - label: 氏名
+    mask_type: NAME
+    value_mode: full_value
+  - label: 名前
+    mask_type: NAME
+    value_mode: full_value
+  - label: 氏名等
+    mask_type: NAME
+    value_mode: full_value
+  - label: フリガナ
+    mask_type: NAME
+    value_mode: full_value
+  - label: ふりがな
+    mask_type: NAME
+    value_mode: full_value
+  - label: カナ
+    mask_type: NAME
+    value_mode: full_value
+  - label: 旧姓
+    mask_type: NAME
+    value_mode: full_value
+  - label: 通称
+    mask_type: NAME
+    value_mode: full_value
+  - label: ニックネーム
+    mask_type: NAME
+    value_mode: full_value
+  - label: 本人
+    mask_type: NAME
+    value_mode: full_value
+  - label: 対象者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 調査対象者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 申請者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 契約者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 被保険者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 受取人
+    mask_type: NAME
+    value_mode: full_value
+  - label: 依頼者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 関係者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 相手方
+    mask_type: NAME
+    value_mode: full_value
+
+  # 続柄・家族系。行頭に出る「父 太郎」もラベル＋値として扱います。
+  - label: 家族
+    mask_type: OTHER
+    value_mode: full_value
+    skip_relation_only: true
+  - label: 家族構成
+    mask_type: OTHER
+    value_mode: full_value
+    skip_relation_only: true
+  - label: 同居家族
+    mask_type: OTHER
+    value_mode: full_value
+    skip_relation_only: true
+  - label: 別居家族
+    mask_type: OTHER
+    value_mode: full_value
+    skip_relation_only: true
+  - label: 続柄
+    mask_type: OTHER
+    value_mode: full_value
+    skip_relation_only: true
+  - label: 配偶者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 妻
+    mask_type: NAME
+    value_mode: full_value
+  - label: 夫
+    mask_type: NAME
+    value_mode: full_value
+  - label: 父
+    mask_type: NAME
+    value_mode: full_value
+  - label: 母
+    mask_type: NAME
+    value_mode: full_value
+  - label: 兄
+    mask_type: NAME
+    value_mode: full_value
+  - label: 姉
+    mask_type: NAME
+    value_mode: full_value
+  - label: 弟
+    mask_type: NAME
+    value_mode: full_value
+  - label: 妹
+    mask_type: NAME
+    value_mode: full_value
+  - label: 長男
+    mask_type: NAME
+    value_mode: full_value
+  - label: 長女
+    mask_type: NAME
+    value_mode: full_value
+  - label: 次男
+    mask_type: NAME
+    value_mode: full_value
+  - label: 次女
+    mask_type: NAME
+    value_mode: full_value
+  - label: 子
+    mask_type: NAME
+    value_mode: full_value
+  - label: 子供
+    mask_type: NAME
+    value_mode: full_value
+  - label: 親族
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 親
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 保護者
+    mask_type: NAME
+    value_mode: full_value
+
+  # 連絡先・住所系
+  - label: 住所
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 所在地
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 居住地
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 現住所
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 旧住所
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 住居
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 自宅
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 実家
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 出身
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 出身地
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 連絡先
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 電話
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 電話番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: TEL
+    mask_type: IDENT
+    value_mode: full_value
+  - label: Tel
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 携帯
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 携帯番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: メール
+    mask_type: IDENT
+    value_mode: full_value
+  - label: メールアドレス
+    mask_type: IDENT
+    value_mode: full_value
+  - label: Mail
+    mask_type: IDENT
+    value_mode: full_value
+  - label: MAIL
+    mask_type: IDENT
+    value_mode: full_value
+  - label: E-mail
+    mask_type: IDENT
+    value_mode: full_value
+  - label: LINE
+    mask_type: IDENT
+    value_mode: full_value
+
+  # 勤務・所属・学校系
+  - label: 勤務先
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 勤務会社
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 会社名
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 所属
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 所属先
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 部署
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 役職
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 職業
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 職種
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 勤務形態
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 雇用形態
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 学校
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 学校名
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 出身校
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 卒業校
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 学歴
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 在籍
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 職場
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 就業先
+    mask_type: OTHER
+    value_mode: full_value
+
+  # 保険・案件・調査系
+  - label: 案件番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 受付番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 証券番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 契約番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 顧客番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 管理番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 事故番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 調査番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 依頼番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 保険会社
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 代理店
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 担当者
+    mask_type: NAME
+    value_mode: full_value
+  - label: 調査員
+    mask_type: NAME
+    value_mode: full_value
+  - label: 事故日
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 事故場所
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 発生日
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 発生場所
+    mask_type: PLACE
+    value_mode: full_value
+
+  # 車両・移動系
+  - label: 車両
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 車種
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 車名
+    mask_type: OTHER
+    value_mode: full_value
+  - label: ナンバー
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 登録番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 車両番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 通勤手段
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 移動手段
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 行き先
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 目的地
+    mask_type: PLACE
+    value_mode: full_value
+  - label: 経路
+    mask_type: PLACE
+    value_mode: full_value
+
+  # 医療・健康系
+  - label: 病歴
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 既往歴
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 通院歴
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 入院歴
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 手術歴
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 治療歴
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 診断名
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 傷病名
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 症状
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 障害
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 後遺症
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 薬
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 服薬
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 処方
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 病院
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 医療機関
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 主治医
+    mask_type: NAME
+    value_mode: full_value
+  - label: 通院先
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 入院先
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 健康状態
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 身体状況
+    mask_type: OTHER
+    value_mode: full_value
+
+  # 金融・口座系
+  - label: 銀行
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 金融機関
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 支店
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 口座
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 口座番号
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 名義
+    mask_type: NAME
+    value_mode: full_value
+  - label: 振込先
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 収入
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 年収
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 給与
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 借入
+    mask_type: OTHER
+    value_mode: full_value
+  - label: ローン
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 資産
+    mask_type: OTHER
+    value_mode: full_value
+  - label: 負債
+    mask_type: OTHER
+    value_mode: full_value
+
+  # デジタル識別系
+  - label: ID
+    mask_type: IDENT
+    value_mode: full_value
+  - label: ユーザーID
+    mask_type: IDENT
+    value_mode: full_value
+  - label: アカウント
+    mask_type: IDENT
+    value_mode: full_value
+  - label: ログインID
+    mask_type: IDENT
+    value_mode: full_value
+  - label: 端末名
+    mask_type: IDENT
+    value_mode: full_value
+  - label: PC名
+    mask_type: IDENT
+    value_mode: full_value
+  - label: IP
+    mask_type: IDENT
+    value_mode: full_value
+  - label: IPアドレス
+    mask_type: IDENT
+    value_mode: full_value
+  - label: URL
+    mask_type: IDENT
+    value_mode: full_value
+  - label: アドレス
+    mask_type: IDENT
+    value_mode: full_value

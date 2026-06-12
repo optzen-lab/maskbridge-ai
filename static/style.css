@@ -1,0 +1,38 @@
+/*
+ * MaskBridge - 画面スタイル
+ *
+ * 青: 既にマスク済みの文字列
+ * 赤: まだマスクしていない確認候補
+ * 初期画面では「このように変換できます」を見せることを優先します。
+ */
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; background: #f6f7f9; color: #222; }
+header { background: #1f2937; color: white; padding: 20px 32px; }
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; opacity: .85; }
+main { max-width: 1180px; margin: 24px auto; padding: 0 16px 40px; }
+.panel { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 18px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+.subpanel { margin-top: 14px; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+.panel h2 { margin-top: 0; font-size: 1.15rem; }
+textarea, input { width: 100%; border: 1px solid #cfd4dc; border-radius: 8px; padding: 10px; font: inherit; background: #fff; }
+textarea { line-height: 1.5; }
+button { border: none; border-radius: 8px; padding: 10px 14px; background: #2563eb; color: white; font-weight: 600; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+button.secondary { background: #475467; }
+button.secondary:hover { background: #344054; }
+button.success { background: #16a34a; }
+button.success:hover { background: #15803d; }
+.actions { margin-top: 10px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.muted { color: #667085; }
+.hint { color: #667085; margin-top: -4px; }
+.review { min-height: 150px; border: 1px solid #cfd4dc; border-radius: 8px; padding: 12px; line-height: 1.8; white-space: pre-wrap; background: #fbfdff; }
+.masked { color: #0b63c7; font-weight: 700; background: #e7f0ff; padding: 1px 3px; border-radius: 4px; }
+.candidate { color: #c1121f; font-weight: 700; background: #ffe8e8; padding: 1px 3px; border-radius: 4px; cursor: pointer; }
+.manual-mask-box { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-top: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.hidden { display: none; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: left; vertical-align: top; }
+th { background: #f3f4f6; }
+.report { background: #111827; color: #e5e7eb; padding: 12px; border-radius: 8px; overflow: auto; }
+@media (max-width: 800px) { .grid2, .manual-mask-box { grid-template-columns: 1fr; } }

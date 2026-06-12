@@ -1,0 +1,7 @@
+# Optional site-specific force-mask dictionary
+# Disabled by default in config/masking_rules.yaml.
+# Keep this small and deployment-specific if used.
+PLACE: []
+NAME: []
+IDENT: []
+OTHER: []

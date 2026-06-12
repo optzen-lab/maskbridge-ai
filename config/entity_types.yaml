@@ -1,0 +1,16 @@
+# MaskBridge entity type settings
+#
+# These labels are used only for internal mapping/audit display.
+# LLM-facing IDs use the same coarse type names below to avoid fine-grained bias.
+PLACE:
+  label: 場所・住所
+  prefix: MASK_PLACE
+NAME:
+  label: 個人名
+  prefix: MASK_NAME
+IDENT:
+  label: 識別情報・連絡先・番号
+  prefix: MASK_IDENT
+OTHER:
+  label: その他・任意変換
+  prefix: MASK_OTHER

@@ -1,0 +1,30 @@
+storage:
+  mode: on_prem
+  base_dir: data/sessions
+  session_id_format: datetime_random
+  files:
+    original_input:
+      enabled: false
+      filename: original_input.txt
+    mapping:
+      enabled: true
+      filename: mapping.json
+    audit_log:
+      enabled: true
+      filename: audit_log.jsonl
+    masked_input:
+      enabled: true
+      filename: masked_input.txt
+    llm_output_masked:
+      enabled: true
+      filename: llm_output_masked.txt
+    remapped_output:
+      enabled: false
+      filename: remapped_output.txt
+  retention:
+    enabled: false
+    days: 30
+  security:
+    write_plain_text: true
+    encrypt_mapping: false
+    warn_if_base_dir_is_network_path: true
