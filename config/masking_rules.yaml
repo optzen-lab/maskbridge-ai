@@ -41,7 +41,7 @@ identifier:
   spoken_number_min_tokens: 3
 
 # ラベルなし単独行の氏名候補設定。
-# 例: プロフィール先頭の「高橋雄二」だけの行を赤候補にします。
+# 例: プロフィール先頭の短い行を赤候補にします。
 standalone_name_candidate:
   enabled: true
   min_chars: 2
